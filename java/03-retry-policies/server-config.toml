@@ -1,0 +1,24 @@
+# BP3 — Server-wide default retry policy.
+#
+# This is LEVEL 1 (the broadest): it applies to every failing handler invocation that does not have
+# a narrower policy. Start the server with it:
+#
+#   restate-server --config-file 03-retry-policies/server-config.toml
+#
+# Inspect the effective config any time with:  restate-server --dump-config
+
+# How long completed invocation journals are kept (see BP9).
+default-journal-retention = "1d"
+
+[default-retry-policy]
+# Wait this long before the first retry.
+initial-interval = "500ms"
+# Multiply the wait by this each attempt (exponential backoff).
+exponentiation-factor = 2.0
+# Cap the wait between retries.
+max-interval = "10s"
+# Give up after this many attempts...
+max-attempts = 10
+# ...and then PAUSE the invocation (keep it, wait for a human/redeploy + resume),
+# instead of "kill" (fail it permanently). "pause" is the 1.6 default.
+on-max-attempts = "pause"

@@ -1,0 +1,13 @@
+# BP9 — Server-wide default journal retention.
+#
+# Start the server with:  restate-server --config-file 09-journal-retention/server-config.toml
+# Verify effective config: restate-server --dump-config | grep -i retention
+
+# Keep completed invocation journals for 7 days by default (for debugging / replay).
+default-journal-retention = "7d"
+
+# Optional: cap how much retention any service may request.
+# max-journal-retention = "30d"
+
+# Defaults for the related retention windows (these CAP journal retention, see README):
+# default-idempotency-retention = "1d"
